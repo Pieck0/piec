@@ -5,7 +5,7 @@ export default function TabLayout() {
   return (
     <Tabs>
       <Tabs.Screen
-        name="notebook"
+        name="index"
         options={{
           title: "Zeszyt",
           tabBarIcon: ({ color }) => (
