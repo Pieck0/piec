@@ -5,7 +5,7 @@ import { Button, TextInput, View } from "react-native";
 export default function Counter({ atom }: { atom: PrimitiveAtom<number> }) {
   const [count, setCount] = useAtom(atom);
 
-  function handleChange(value: number) {
+  async function handleChange(value: number) {
     if (value < 0) setCount(0);
     else setCount(value);
   }
@@ -14,7 +14,6 @@ export default function Counter({ atom }: { atom: PrimitiveAtom<number> }) {
 
   function CommitInputChange(text: string) {
     const num = Number(text);
-    console.log(num, isNaN(num), num < 0, num % 1 != 0);
     if (text === "") setCount(0);
     else if (isNaN(num) || num < 0 || num % 1 != 0)
       setInputValue(count.toString());

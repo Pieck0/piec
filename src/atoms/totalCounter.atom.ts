@@ -1,12 +1,20 @@
+import { createAsyncStorage } from "@react-native-async-storage/async-storage";
 import { atom } from "jotai";
+import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import { CounterAtom } from "./counters.atom";
 
-export const TotalAtom = atom<number>(0);
+const storage = createJSONStorage<number>(() =>
+  createAsyncStorage("totalCounter"),
+);
 
-export const addToTotalAtom = atom(null, (get, set) => {
+export const TotalAtom = atomWithStorage<number>("total", 0, storage, {
+  getOnInit: true,
+});
+
+export const addToTotalAtom = atom(null, async (get, set) => {
   const counters = get(CounterAtom);
   const updatedCounters = counters.reduce((acc, curr) => acc + curr, 0);
-  const total = get(TotalAtom);
-  set(TotalAtom, total + updatedCounters);
+  const total = await get(TotalAtom);
+  await set(TotalAtom, total + updatedCounters);
   set(CounterAtom, [0, 0, 0, 0, 0, 0]);
 });
