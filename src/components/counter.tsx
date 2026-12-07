@@ -38,7 +38,6 @@ export default function Counter({ atom }: { atom: PrimitiveAtom<number> }) {
         onChange={(e) => CommitInputChange(e.nativeEvent.text)}
       />
       <Button title="-1" onPress={() => handleChange(count - 1)} />
-      <Button title="-5" onPress={() => handleChange(count - 5)} />
     </View>
   );
 }

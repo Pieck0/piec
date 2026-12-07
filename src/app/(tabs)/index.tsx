@@ -1,17 +1,24 @@
 import { SplitCounters } from "@/atoms/counters.atom";
-import { addToTotalAtom, TotalAtom } from "@/atoms/totalCounter.atom";
+import {
+  addToTotalAtom,
+  resetCountersAtom,
+  TotalAtom,
+} from "@/atoms/totalCounter.atom";
 import Counter from "@/components/counter";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useState } from "react";
-import { Button, TextInput, View } from "react-native";
+import { Button, Pressable, Text, TextInput, View } from "react-native";
 
 export default function HomeScreen() {
   const counterAtoms = useAtomValue(SplitCounters);
   const [total, setTotal] = useAtom(TotalAtom);
 
   const addToTotal = useSetAtom(addToTotalAtom);
+  const resetCounters = useSetAtom(resetCountersAtom);
 
   const [inputValue, setInputValue] = useState(total.toString());
+  const [isResetModalVisible, setIsResetModalVisible] = useState(false);
 
   function CommitInputChange(text: string) {
     const num = Number(text);
@@ -43,10 +50,29 @@ export default function HomeScreen() {
         ))}
       </View>
 
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          setIsResetModalVisible(true);
+        }}
+        className="self-center rounded-md border border-white px-4 py-1"
+      >
+        <Text className="text-sm text-white">reset</Text>
+      </Pressable>
+
       <Button
         title={"Wrzuć na palete"}
         onPress={() => {
           addToTotal();
+        }}
+      />
+
+      <ConfirmModal
+        visible={isResetModalVisible}
+        title="Czy na pewno chcesz zresetować wszystkie liczniki?"
+        onClose={() => setIsResetModalVisible(false)}
+        onConfirm={() => {
+          void resetCounters();
         }}
       />
     </View>

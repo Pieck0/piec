@@ -18,3 +18,8 @@ export const addToTotalAtom = atom(null, async (get, set) => {
   await set(TotalAtom, total + updatedCounters);
   set(CounterAtom, [0, 0, 0, 0, 0, 0]);
 });
+
+export const resetCountersAtom = atom(null, async (_get, set) => {
+  await set(TotalAtom, 0);
+  set(CounterAtom, [0, 0, 0, 0, 0, 0]);
+});
