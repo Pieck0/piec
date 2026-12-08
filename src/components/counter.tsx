@@ -2,7 +2,13 @@ import { PrimitiveAtom, useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { Button, TextInput, View } from "react-native";
 
-export default function Counter({ atom }: { atom: PrimitiveAtom<number> }) {
+export default function Counter({
+  atom,
+  disabled = false,
+}: {
+  atom: PrimitiveAtom<number>;
+  disabled?: boolean;
+}) {
   const [count, setCount] = useAtom(atom);
 
   async function handleChange(value: number) {
@@ -26,18 +32,19 @@ export default function Counter({ atom }: { atom: PrimitiveAtom<number> }) {
 
   return (
     <View className={"gap-5"}>
-      <Button title="+5" onPress={() => handleChange(count + 5)} />
-      <Button title="+1" onPress={() => handleChange(count + 1)} />
+      <Button disabled={disabled} title="+5" onPress={() => handleChange(count + 5)} />
+      <Button disabled={disabled} title="+1" onPress={() => handleChange(count + 1)} />
       <TextInput
         className={
           "text-white text-4xl font-bold self-center border-2 w-full text-center border-white"
         }
         value={inputValue}
+        editable={!disabled}
         onChangeText={(text) => setInputValue(text)}
         keyboardType="numeric"
         onChange={(e) => CommitInputChange(e.nativeEvent.text)}
       />
-      <Button title="-1" onPress={() => handleChange(count - 1)} />
+      <Button disabled={disabled} title="-1" onPress={() => handleChange(count - 1)} />
     </View>
   );
 }
