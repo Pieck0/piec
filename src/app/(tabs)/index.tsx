@@ -7,10 +7,10 @@ import {
 } from "@/atoms/totalCounter.atom";
 import Counter from "@/components/counter";
 import ConfirmModal from "@/components/ui/ConfirmModal";
+import { Lucide } from "@react-native-vector-icons/lucide";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { Button, Pressable, Text, TextInput, View } from "react-native";
-import { Lucide } from "@react-native-vector-icons/lucide";
 
 export default function HomeScreen() {
   const counterAtoms = useAtomValue(SplitCounters);
@@ -96,7 +96,7 @@ export default function HomeScreen() {
         }}
         className={`self-center rounded-md border border-white px-4 py-2 ${!currentOrder ? "opacity-40" : ""}`}
       >
-        <Text className="text-sm text-white">Zakończ zlecenie</Text>
+        <Text className="text-sm text-white">Zakończ paletę</Text>
       </Pressable>
 
       <Button
@@ -109,11 +109,18 @@ export default function HomeScreen() {
       <ConfirmModal
         visible={isOrderModalVisible}
         title="Aktualne zlecenie"
-        confirmLabel="Zapisz"
         onClose={() => setIsOrderModalVisible(false)}
-        onConfirm={() => {
-          setCurrentOrder({ orderNumber: orderNumberInput, batch: batchInput });
-        }}
+        actions={[
+          {
+            title: "Zapisz",
+            onClick: () => {
+              setCurrentOrder({
+                orderNumber: orderNumberInput,
+                batch: batchInput,
+              });
+            },
+          },
+        ]}
       >
         <View className="gap-3">
           <TextInput
@@ -137,12 +144,21 @@ export default function HomeScreen() {
 
       <ConfirmModal
         visible={isResetModalVisible}
-        title="Czy na pewno chcesz zakończyć zlecenie?"
+        title="Co chcesz zakończyć?"
         onClose={() => setIsResetModalVisible(false)}
-        onConfirm={() => {
-          void resetCounters();
-          setCurrentOrder(null);
-        }}
+        actions={[
+          {
+            title: "Zakończ zlecenie",
+            onClick: () => {
+              resetCounters();
+              setCurrentOrder(null);
+            },
+          },
+          {
+            title: "Paleta pełna",
+            onClick: () => resetCounters(),
+          },
+        ]}
       />
     </View>
   );
